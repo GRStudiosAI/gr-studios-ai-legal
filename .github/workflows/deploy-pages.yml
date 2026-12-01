@@ -1,0 +1,118 @@
+name: Build and Deploy Legal Website
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build Legal React Website
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Configure Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Install Dependencies
+        run: npm ci
+
+      - name: Build React Website
+        run: npm run build
+
+      - name: Configure Custom Domain
+        run: |
+          printf '%s\n' 'legal.grstudios.shop' > dist/CNAME
+          touch dist/.nojekyll
+
+      - name: Configure React Page Routing
+        run: |
+          cp dist/index.html dist/404.html
+
+          routes=(
+            "about"
+            "privacy"
+            "terms"
+            "support"
+            "dmca"
+            "refund"
+            "aup"
+            "contact"
+            "music/policy-requirements"
+            "music/data-deletion"
+            "music/terms"
+            "music/privacy"
+            "music/refund"
+            "music/refunds"
+            "music/refund-request"
+            "refund-request"
+            "request-refund"
+            "privacy/discord"
+            "terms/discord"
+            "docs"
+            "aidocs"
+          )
+
+          for route in "${routes[@]}"; do
+            mkdir -p "dist/$route"
+            cp dist/index.html "dist/$route/index.html"
+            test -s "dist/$route/index.html"
+            echo "Verified route: /$route"
+          done
+
+      - name: Verify Production Website
+        run: |
+          test -s dist/index.html
+          test -s dist/404.html
+          test -s dist/CNAME
+          test -f dist/.nojekyll
+          test -d dist/assets
+          test -s dist/favicon.ico
+          test -s dist/contact/index.html
+          test -s dist/policies/music/privacy.html
+          test -s dist/policies/music/terms.html
+          test -s dist/policies/music/refund.html
+          test -s dist/policies/music/data-deletion.html
+          test -s dist/policies/music/refund-request.html
+          test -s dist/policies/music/policy-requirements.html
+
+          echo "Legal website production verification passed."
+
+      - name: Upload Website Artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    name: Deploy Legal Website
+    needs: build
+    runs-on: ubuntu-latest
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

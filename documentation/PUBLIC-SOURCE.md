@@ -1,11 +1,11 @@
-# legal: public frontend source
+# legal: GitHub Pages website
 
-This directory is prepared for the existing public website repository and GitHub Pages. Repository visibility, custom domains, production API hosting, Firebase and R2 have not been changed.
+`website/` is the directly published, native HTML/CSS/JavaScript site for GitHub Pages. It does not require a dependency installation, compilation, build output directory, or deployment workflow. The production hostname remains `https://legal.grstudios.shop`.
 
-The authorized original frontend source may be reused subject to its existing licenses and third-party terms. This does not grant rights to private backend source, third-party assets or GR Studios branding. Existing branding remains in the application.
+The authorized original legal page content and required frontend assets were preserved when creating the static routes. The App Store, Media Store, watch-face pages, and private business-signature page are not published. This does not grant rights to private backend source, third-party assets, or GR Studios branding.
 
-Backend implementation, deployment scripts and internal infrastructure documentation now live in the separate gr-studios-ai-backend working directory. Never publish the parent Websites directory. Build client assets only; publish the frontend dist output, not source archives or server bundles.
+Private backend implementation and internal infrastructure documentation remain outside this public website. Never publish the parent Websites directory or backend source.
 
-VITE_API_ORIGIN is optional public configuration for an already deployed API origin, not a new endpoint/provider. Empty preserves existing same-origin requests. Existing Firebase client metadata, native Android API paths and media URLs are unchanged. Cross-origin cookies/CORS and live hosting must be verified before publishing a different API origin.
+The public Firebase client connection continues to read the existing Firestore branding document. Firebase client configuration is public browser configuration, not a server credential. GitHub Pages cannot host the former Firebase-backed admin dashboards, uploads, or server-side functionality. The static contact page directs visitors to the published email address; it does not submit to a backend.
 
-No GitHub remote is configured and no changes have been pushed. Remote history review is deferred at the owner's request.
+No custom domain, DNS, Cloudflare, Firebase, R2, or hosting configuration was changed.

@@ -1,0 +1,74 @@
+{
+  "sections": [
+    [
+      "Review status",
+      "Reviewed November 3, 2026. This is a requirements and readiness summary, not certification of compliance. The final minimum age, target countries and Play Console age groups remain undecided. This page does not change account age restrictions."
+    ],
+    [
+      "Reviewed features and SDKs",
+      "The music website includes public profiles, posts, comments, reactions, Reels, media uploads and direct messages. Phone dependencies include Firebase Authentication, Firestore, Messaging, Storage, AI and App Check, plus media playback, artwork and networking libraries. Watch dependencies include Firebase Authentication and Firestore, artwork and audio playback; its intended scope excludes uploads, video and billing. A dependency does not prove runtime use of every feature. Release dependency trees, actual traffic and Data safety disclosures still need reconciliation."
+    ],
+    [
+      "Audience and Families",
+      "Choose only audiences the app is designed and suitable for; content rating is separate. If children are a target audience, child-accessible content and APIs/SDKs must meet Families requirements. Mixed audiences need appropriate neutral age screening and child protections. Gap: a complete age-screen and verified parental-consent flow was not established in this review. A higher age label alone does not establish compliance. Decide audience and markets before claiming child readiness."
+    ],
+    [
+      "Advertising",
+      "The requested music feed is ad-free. No dedicated advertising SDK was identified in the reviewed direct dependencies; this is not a complete transitive or runtime audit. Preserve the ad-free feed. If ads or cross-promotion are introduced, reassess creative suitability, data collection and age handling. Ads to children and unknown-age users in mixed-audience apps require applicable Families self-certified SDK versions and compliant targeting and content."
+    ],
+    [
+      "UGC moderation and child safety",
+      "Play requires terms acceptance before creating UGC, prohibited-content rules, ongoing moderation, reporting of users/content and blocking for public UGC and direct interactions. Gap: the reviewed Feed and Messages pages did not establish complete report/block workflows with cross-client enforcement. Verify upload acceptance, reports, blocking, moderation staffing and response records. Apps within the Social/Dating or anonymous/random-chat Child Safety Standards scope additionally need published CSAE standards, in-app feedback, action on CSAM, lawful reporting procedures and a designated child-safety contact. Confirm the actual category and scope; a support address alone does not establish these safeguards."
+    ],
+    [
+      "COPPA",
+      "COPPA can cover child-directed services and general-audience operators with actual knowledge of collecting under-13 personal information. Where applicable, provide required notices, verifiable parental consent, parental access/deletion rights, security, data minimization and a written retention/deletion policy. Gap: these child-specific operational controls have not been verified. An under-13 exclusion statement does not replace an actual-knowledge response process."
+    ],
+    [
+      "GDPR and regional requirements",
+      "Where GDPR applies, identify lawful bases, explain processing clearly, support rights and assess processors, international transfers, security and retention. For consent-based online services offered directly to children, Article 8 uses age 16; Member State law may lower it to 13. Parental authorization and reasonable verification may be required below the applicable threshold. This is not a universal minimum age for every processing activity. Gap: confirm countries, legal bases, regional thresholds and any required risk assessment."
+    ],
+    [
+      "Account deletion and legal preservation",
+      "GR Music provides an in-app route and public web request page. The stated process verifies ownership and uses a 90-day account-deletion hold before permanent erasure, with limited documented legal-preservation exceptions. Ordinary Studio/profile delete actions are separate from full account deletion. Gap: a complete automated purge, backup expiry and legal-hold register were not established by this review; support must track and complete requests. A fixed 90-day period is not automatically lawful for every request. Apply applicable deadlines, necessity and minimization. Preserve only required records under a specific documented legal basis, restrict access, review holds and erase when the basis ends. Do not retain all data indefinitely in case of a future subpoena."
+    ],
+    [
+      "Release decisions still required",
+      "Confirm minimum age and countries; verify moderation/report/block controls and child-safety scope; inventory runtime SDK collection and accurately complete Data safety and content-rating declarations; test account deletion, deadlines, backup expiry and hold release; check payment-channel rules for digital purchases and refund links. Verify the actual submitted phone/watch releases, not only local source. These items remain open until their operation is evidenced."
+    ],
+    [
+      "Contact and requests",
+      "GR Studios AI operates GR Music. Contact support@grstudios.shop. Account deletion: https://legal.grstudios.shop/music/data-deletion. Refund requests: https://legal.grstudios.shop/music/refund-request. This summary supplements the published Music policies and does not promise unverified safeguards."
+    ]
+  ],
+  "sources": [
+    [
+      "Google Play target audience",
+      "https://support.google.com/googleplay/android-developer/answer/9867159"
+    ],
+    [
+      "Google Play Families",
+      "https://support.google.com/googleplay/android-developer/answer/9893335"
+    ],
+    [
+      "Google Play UGC",
+      "https://support.google.com/googleplay/android-developer/answer/9876937"
+    ],
+    [
+      "Google Play Child Safety Standards",
+      "https://support.google.com/googleplay/android-developer/answer/14747720"
+    ],
+    [
+      "Google Play account deletion",
+      "https://support.google.com/googleplay/android-developer/answer/13327111"
+    ],
+    [
+      "FTC COPPA compliance plan",
+      "https://www.ftc.gov/business-guidance/resources/childrens-online-privacy-protection-rule-six-step-compliance-plan-your-business"
+    ],
+    [
+      "European Commission children and consent",
+      "https://commission.europa.eu/law/law-topic/data-protection/information-business-and-organisations/legal-grounds-processing-data/are-there-any-specific-safeguards-data-about-children_en"
+    ]
+  ]
+}

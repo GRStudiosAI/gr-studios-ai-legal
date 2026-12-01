@@ -1,0 +1,21 @@
+﻿name: Documentation Issue
+description: Report inaccurate or missing documentation.
+title: "[DOCS]: "
+labels: ["documentation"]
+body:
+  - type: input
+    id: document
+    attributes:
+      label: Affected Document
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Documentation Problem
+    validations:
+      required: true
+  - type: textarea
+    id: correction
+    attributes:
+      label: Suggested Correction

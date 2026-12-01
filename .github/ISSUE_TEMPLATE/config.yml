@@ -1,0 +1,8 @@
+﻿blank_issues_enabled: false
+contact_links:
+  - name: Security Vulnerability Reporting
+    url: https://github.com/GRStudiosAI/gr-studios-ai-legal/security/advisories/new
+    about: Report security vulnerabilities privately.
+  - name: Community Discussions
+    url: https://github.com/GRStudiosAI/gr-studios-ai-legal/discussions
+    about: Ask questions and discuss project improvements.

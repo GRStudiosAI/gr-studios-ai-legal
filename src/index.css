@@ -1,0 +1,147 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Orbitron", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-cyber-purple: var(--primary-color);
+  --color-cyber-cyan: var(--accent-color);
+  --color-cyber-pink: #ec4899;
+  --color-cyber-bg: #020205;
+  --color-slate-950: #020617;
+}
+
+:root {
+  --primary-color: #9333ea;
+  --accent-color: #22d3ee;
+}
+
+@layer base {
+  html, body {
+    @apply overflow-x-hidden w-full max-w-full m-0 p-0;
+  }
+  
+  body {
+    @apply bg-cyber-bg text-slate-300 font-sans selection:bg-purple-500/30 selection:text-cyan-400;
+    padding-top: env(safe-area-inset-top);
+    padding-right: env(safe-area-inset-right);
+    padding-bottom: env(safe-area-inset-bottom);
+    padding-left: env(safe-area-inset-left);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display text-white tracking-tight;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply bg-white/5 backdrop-blur-xl border border-white/10 rounded-xl shadow-inner;
+  }
+
+  .neon-border {
+    @apply relative after:absolute after:inset-0 after:rounded-[inherit] after:border after:border-purple-500/30 after:shadow-[0_0_15px_rgba(168,85,247,0.2)];
+  }
+
+  .neon-border-cyan {
+    @apply relative after:absolute after:inset-0 after:rounded-[inherit] after:border after:border-cyan-500/30 after:shadow-[0_0_15px_rgba(34,211,238,0.2)];
+  }
+
+  .neon-text-purple {
+    @apply text-purple-400 drop-shadow-[0_0_8px_rgba(168,85,247,0.4)];
+  }
+
+  .neon-text-cyan {
+    @apply text-cyan-400 drop-shadow-[0_0_8px_rgba(34,211,238,0.4)];
+  }
+}
+
+.cyber-grid {
+  background-image: linear-gradient(rgba(157, 0, 255, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(157, 0, 255, 0.1) 1px, transparent 1px);
+  background-size: 50px 50px;
+}
+
+/* Global Mobile/Tablet OS overrides */
+body.mobile-os .desktop-ai-orb {
+  display: none !important;
+  pointer-events: none !important;
+}
+
+@media screen and (orientation: landscape) {
+  @media (max-width: 1024px) {
+    .desktop-ai-orb {
+      display: none !important;
+    }
+  }
+
+  body.mobile-os .mobile-ai-launcher,
+  body.mobile-os .ai-chat-popup,
+  body.mobile-os .ai-overlay,
+  body.mobile-os .ai-chat-container {
+    display: none !important;
+    pointer-events: none !important;
+  }
+
+  body.mobile-os .rotate-device-overlay {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #000;
+    color: #fff;
+    z-index: 999999;
+    padding: 24px;
+    text-align: center;
+    font-size: 20px;
+    font-weight: 600;
+  }
+}
+
+/* ==========================================================================
+   GLOBAL Rendering Stability & Compositing Optimization Pass
+   Specifically engineered to combat screen tearing, layer flashing, 
+   GPU flickering, and backdrop-filter/blur-heavy repaint thrashes on scroll.
+   ========================================================================== */
+
+/* 1. Global Viewport & Stacking Isolation Contexts */
+html, body {
+  scroll-behavior: smooth;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 2. Global Layout & Paint Isolation */
+.glass-panel {
+  isolation: isolate;
+}
+
+/* 3. Contain paint regions for heavy absolute background/neon glow gradients & glow circles */
+div[class*="blur-"],
+div[style*="blur"],
+.absolute.blur-3xl,
+.absolute.blur-2xl,
+.absolute.blur-xl,
+.cyber-grid {
+  contain: paint layout;
+  pointer-events: none;
+}
+
+/* 4. Hide scrollbars utility */
+.no-scrollbar::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+.no-scrollbar {
+  -ms-overflow-style: none !important;
+  scrollbar-width: none !important;
+}
+
+
+
+

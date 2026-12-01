@@ -1,0 +1,29 @@
+﻿name: Accessibility Issue
+description: Report an accessibility barrier.
+title: "[ACCESSIBILITY]: "
+labels: ["accessibility"]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Affected Page
+    validations:
+      required: true
+  - type: textarea
+    id: barrier
+    attributes:
+      label: Accessibility Barrier
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Browser, Device, and Assistive Technology
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to Reproduce
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Suggested Improvement
